@@ -105,8 +105,15 @@ def run_de(budget,seas,ads,sat):
 
 @st.cache_resource(show_spinner=False)
 def load_model():
-    try: return joblib.load("best_cac_model.joblib")
-    except FileNotFoundError: return None
+    try:
+        return joblib.load("best_cac_model.joblib")
+    except FileNotFoundError:
+        st.error("Model file not found.")
+        return None
+    except Exception as e:
+        st.error(f"Model loading failed: {type(e).__name__}: {e}")
+        return None
+        
 
 @st.cache_data(show_spinner=False)
 def load_csv(path):
