@@ -1,8 +1,8 @@
 streamlit
 pandas
-numpy
-scikit-learn
-scipy
+numpy==1.26.4
+scikit-learn==1.5.1
+scipy==1.13.1
 plotly
-joblib
+joblib==1.4.2
 openpyxl
